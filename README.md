@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Costco Food Court App
+
+A production-grade Next.js web application reimagining the Costco Food Court experience.
+
+## Features
+
+- **Mobile Ordering**: Browse menu, add to cart, schedule pickup.
+- **Order Tracking**: Real-time status updates (Preparing -> Ready).
+- **Rewards System**: Earn points ($1 = 1 point), unlock free items.
+- **Scavenger Hunt**: In-store game to find deals and scan QR codes.
+- **Staff Dashboard**: Manage active orders and kitchen workflow.
+- **Admin Console**: Metrics, demo reset, and system overview.
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Database**: SQLite with Prisma ORM
+- **Styling**: Tailwind CSS + Shadcn/UI
+- **State**: Zustand (Client) + Server Actions
 
 ## Getting Started
 
-First, run the development server:
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Setup Database**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npx tsx prisma/seed.ts
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Access the App**
+   Open http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Demo Guide
 
-## Learn More
+1. **Login**: You are automatically logged in as a "Demo Member".
+2. **Order Food**: Go to **Menu**, add items, proceed to **Cart**, and Place Order.
+3. **Track Order**: View your active order in **Orders** tab.
+4. **Staff View**: Go to `/staff/orders` (or link from Admin) to mark order as Ready/Picked Up.
+5. **Hunt**: Go to **Scan & Hunt**, start "Warehouse Adventure", and "Simulate Scan" for checkpoints.
+6. **Admin**: Go to `/admin` to see metrics and **Reset Demo Data**.
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Server-First**: Uses React Server Components for heavy lifting.
+- **Type Safety**: End-to-end type safety with TypeScript and Prisma.
+- **Performance**: Static rendering where possible, dynamic for user data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
